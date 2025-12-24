@@ -73,8 +73,11 @@ class PlayerManager(ctk.CTkToplevel):
                 ping_label = self.player_ping_labels[name]
                 if ping_label.winfo_exists():
                     ping = self.runner.get_player_ping(name)
-                    ping_color = "#2ECC71" if ping < 50 else "#F39C12" if ping < 100 else "#E74C3C"
-                    ping_label.configure(text=f"Ping: {ping}ms", text_color=ping_color)
+                    if ping < 0:
+                        ping_label.configure(text="Ping: N/A", text_color="#95A5A6")
+                    else:
+                        ping_color = "#2ECC71" if ping < 50 else "#F39C12" if ping < 100 else "#E74C3C"
+                        ping_label.configure(text=f"Ping: {ping}ms", text_color=ping_color)
 
     def update_list(self):
         if not self.winfo_exists(): return
@@ -130,8 +133,13 @@ class PlayerManager(ctk.CTkToplevel):
         
         # Ping
         ping = self.runner.get_player_ping(name) if self.runner else 0
-        ping_color = "#2ECC71" if ping < 50 else "#F39C12" if ping < 100 else "#E74C3C"
-        ping_label = ctk.CTkLabel(info_frame, text=f"Ping: {ping}ms", font=ctk.CTkFont(size=11), text_color=ping_color)
+        if ping < 0:
+            ping_str = "Ping: N/A"
+            ping_color = "#95A5A6"  # Gray for N/A
+        else:
+            ping_color = "#2ECC71" if ping < 50 else "#F39C12" if ping < 100 else "#E74C3C"
+            ping_str = f"Ping: {ping}ms"
+        ping_label = ctk.CTkLabel(info_frame, text=ping_str, font=ctk.CTkFont(size=11), text_color=ping_color)
         ping_label.pack(anchor="w")
         
         # Store reference for smooth updates

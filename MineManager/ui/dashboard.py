@@ -97,9 +97,11 @@ class DashboardFrame(ctk.CTkFrame):
             fg_color=Colors.BG_CARD_HOVER,
             corner_radius=5,
             padx=10,
-            pady=2
+            pady=2,
+            cursor="hand2"  # Show clickable cursor
         )
         self.address_badge.pack(side="right", padx=10)
+        self.address_badge.bind("<Button-1>", lambda e: self._copy_ip())
 
         # === 2. Control Center ===
         self.controls_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -166,13 +168,13 @@ class DashboardFrame(ctk.CTkFrame):
         self.lbl_ram_val.pack(anchor="e", padx=15, pady=(0, 10))
         
         # CPU/Graph placeholder (Keep MiniGraph)
-        self.graph_containter = ctk.CTkFrame(self.metrics_frame, fg_color=Colors.BG_CARD, corner_radius=10)
-        self.graph_containter.pack(side="left", fill="x", expand=True, padx=(10, 0))
+        self.graph_container = ctk.CTkFrame(self.metrics_frame, fg_color=Colors.BG_CARD, corner_radius=10)
+        self.graph_container.pack(side="left", fill="x", expand=True, padx=(10, 0))
         
-        ctk.CTkLabel(self.graph_containter, text="LOAD HISTORY").pack(anchor="w", padx=15, pady=5)
+        ctk.CTkLabel(self.graph_container, text="LOAD HISTORY").pack(anchor="w", padx=15, pady=5)
         
         # Reuse MiniGraph
-        self.ram_graph = MiniGraph(self.graph_containter, height=50, color=Colors.GRAPH_LINE)
+        self.ram_graph = MiniGraph(self.graph_container, height=50, color=Colors.GRAPH_LINE)
         self.ram_graph.pack(fill="x", padx=10, pady=5)
 
         # === 4. Console ===
@@ -300,7 +302,15 @@ class DashboardFrame(ctk.CTkFrame):
             btn.configure(state="disabled")
 
     def _copy_ip(self):
-        pass
+        """Copy server IP address to clipboard."""
+        ip_text = self.address_badge.cget("text").replace("IP: ", "")
+        if ip_text and ip_text != "N/A":
+            self.clipboard_clear()
+            self.clipboard_append(ip_text)
+            # Visual feedback
+            original_text = self.address_badge.cget("text")
+            self.address_badge.configure(text="✓ Copied!", text_color=Colors.GREEN)
+            self.after(1500, lambda: self.address_badge.configure(text=original_text, text_color=Colors.TEXT_SECONDARY))
 
     def _handle_command(self, cmd: str):
         if self._on_command:

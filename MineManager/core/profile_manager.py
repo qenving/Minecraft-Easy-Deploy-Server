@@ -14,6 +14,7 @@ class ProfileManager:
         self.instances_path = os.path.join(base_dir, INSTANCES_DIR)
         
         self._ensure_paths()
+        self.cleanup_profiles()
 
     def _ensure_paths(self):
         """Ensure necessary directories and files exist."""
@@ -36,6 +37,22 @@ class ProfileManager:
         """Save the list of profiles to the JSON file."""
         with open(self.profiles_path, 'w') as f:
             json.dump({"profiles": profiles}, f, indent=4)
+
+    def cleanup_profiles(self):
+        """Remove profiles whose instance directories no longer exist."""
+        profiles = self.load_profiles()
+        valid_profiles = []
+        changed = False
+        
+        for p in profiles:
+            if os.path.exists(p.get('path', '')):
+                valid_profiles.append(p)
+            else:
+                print(f"[ProfileManager] Removing stale profile: {p.get('name')} (Path not found)")
+                changed = True
+        
+        if changed:
+            self.save_profiles(valid_profiles)
 
     def delete_profile(self, name: str) -> bool:
         """Delete a profile and its instance directory."""

@@ -141,16 +141,24 @@ class ProfileDialog(ctk.CTkToplevel):
         
         def fetch():
             downloader = self.downloader_class()
-            vers = downloader.get_versions(choice)
+            # Expect result as (versions_list, error_message)
+            result = downloader.get_versions(choice)
             
+            # Unpack result safely (handle legacy list return if needed, though we updated it)
+            if isinstance(result, tuple) and len(result) == 2:
+                vers, error_msg = result
+            else:
+                vers, error_msg = result, None
+
             def update_menu():
                 if vers:
                     self.ver_menu.configure(values=vers)
                     self.ver_menu.set(vers[0])
                     self.ver_menu.configure(state="normal")
                 else:
-                    self.ver_menu.set("Error")
-                    self.ver_menu.configure(values=["Error"], state="normal")
+                    msg = error_msg if error_msg else "Error"
+                    self.ver_menu.set(msg)
+                    self.ver_menu.configure(values=[msg], state="normal")
             
             self.after(0, update_menu)
         
@@ -231,7 +239,7 @@ class ProfileDialog(ctk.CTkToplevel):
             def safe_update():
                 try:
                     if self.status_lbl.winfo_exists():
-                        self.status_lbl.configure(text=msg)
+                        self.status_lbl.configure(text=msg, text_color=Colors.ACCENT_PRIMARY)
                     if self.progress_bar.winfo_exists():
                         self.progress_bar.set(val)
                 except Exception:

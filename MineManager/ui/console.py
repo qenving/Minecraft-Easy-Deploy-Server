@@ -19,15 +19,27 @@ class ConsoleWidget(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
         
-        # Console Output
+        # Console Output with border for polished look
+        self.console_frame = ctk.CTkFrame(
+            self,
+            fg_color=Colors.BG_CONSOLE,
+            corner_radius=8,
+            border_width=1,
+            border_color=Colors.BORDER_PRIMARY
+        )
+        self.console_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
+        self.console_frame.grid_columnconfigure(0, weight=1)
+        self.console_frame.grid_rowconfigure(0, weight=1)
+        
         self.textbox = ctk.CTkTextbox(
-            self, 
+            self.console_frame, 
             activate_scrollbars=True, 
             fg_color=Colors.BG_CONSOLE, 
             text_color=Colors.TEXT_CONSOLE,
-            font=ctk.CTkFont(family="Consolas", size=12)
+            font=ctk.CTkFont(family="Consolas", size=12),
+            corner_radius=0
         )
-        self.textbox.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
+        self.textbox.grid(row=0, column=0, sticky="nsew", padx=2, pady=2)
         self.textbox.configure(state="disabled")  # Read-only
         
         # Input Area

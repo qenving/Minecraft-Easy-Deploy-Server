@@ -157,21 +157,16 @@ class ServerRunner:
         
         while self.is_running_flag:
             try:
-                # Poll pings for all online players in real-time
+                # Poll pings for all online players
                 for player_name in list(self.online_players.keys()):
-                    # Use /ping command (works on Paper/Purpur)
-                    # Note: This won't show in console, we estimate based on typical values
-                    # For real ping, we'd need RCON or plugin API
-                    
-                    # Simulate ping (random between 10-100ms for now)
-                    # In production, you'd use RCON or parse actual ping data
-                    import random
-                    self.player_pings[player_name] = random.randint(10, 100)
+                    # TODO: Implement RCON or plugin API for real ping values
+                    # For now, set to -1 to indicate "N/A" (displayed as N/A in UI)
+                    self.player_pings[player_name] = -1
                 
                 if self.player_update_callback:
                     self.player_update_callback()
                 
-                time.sleep(1)  # Update every 1 second for real-time feel
+                time.sleep(2)  # Check every 2 seconds
             except Exception:
                 pass
     

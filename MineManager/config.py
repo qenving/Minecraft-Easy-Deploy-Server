@@ -8,6 +8,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROFILES_FILE = "profiles.json"
 INSTANCES_DIR = "instances"
 DDNS_CONFIG_FILE = "ddns_config.json"
+CACHE_DIR = "cache"
 
 # ============== WINDOW ==============
 WINDOW_TITLE = "Preman Minecraft"
@@ -33,8 +34,10 @@ class Colors:
     
     # Functional Colors
     GREEN = "#00E676"        # Success/Low Load
+    GREEN_HOVER = "#00C853"  # Darker green for hover
     YELLOW = "#FFEA00"       # Warning/Medium Load
     RED = "#FF1744"          # Error/High Load
+    RED_HOVER = "#D32F2F"    # Darker red for hover
     BLUE = "#2979FF"         # Info/Content
     
     # Text

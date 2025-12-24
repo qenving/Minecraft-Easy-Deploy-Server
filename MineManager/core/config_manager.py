@@ -60,12 +60,19 @@ class ConfigManager:
             return False
         
         try:
-            with open(eula_path, 'r') as f:
+            with open(eula_path, 'r', encoding='utf-8') as f:
                 for line in f:
-                    if line.strip().lower() == "eula=true":
-                        return True
-        except:
-            pass
+                    line = line.strip()
+                    # Skip comments and empty lines
+                    if not line or line.startswith("#"):
+                        continue
+                    # Parse key=value format
+                    if "=" in line:
+                        key, value = line.split("=", 1)
+                        if key.strip().lower() == "eula" and value.strip().lower() == "true":
+                            return True
+        except Exception as e:
+            print(f"Error reading eula.txt: {e}")
         return False
 
     def save_eula(self, server_path, accepted):

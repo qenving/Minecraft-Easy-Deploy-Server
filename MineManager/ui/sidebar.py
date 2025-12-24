@@ -189,17 +189,22 @@ class SidebarFrame(ctk.CTkFrame):
         else:
             self._running_profiles.discard(profile_name)
             
-        # To visually show running status without icons, we can change text color or add a marker
-        # But we want to keep the "Selected" state distinct from "Running" state.
-        # Let's update the text to include a status dot if we can, or just rely on the dashboard.
-        
-        # Actually, let's try to find the button and update it
+        # Update button to show running status with colored indicator
         if profile_name in self._profile_buttons:
-            # We can't easily change *part* of the text color.
-            # So we might change the button icon if we had one.
-            # For now, let's trust the dashboard for detailed status, 
-            # OR we can add a small "RUNNING" label next to it? No space.
-            pass
+            btn = self._profile_buttons[profile_name]
+            if is_running:
+                # Show running indicator: green dot + name
+                btn.configure(
+                    text=f"  ● {profile_name}",
+                    text_color=Colors.STATUS_RUNNING
+                )
+            else:
+                # Reset to normal: just name
+                is_selected = (profile_name == self._selected_profile)
+                btn.configure(
+                    text=f"  {profile_name}",
+                    text_color=Colors.TEXT_ACCENT if is_selected else Colors.TEXT_PRIMARY
+                )
 
     def get_selected_profile(self) -> Optional[str]:
         return self._selected_profile
