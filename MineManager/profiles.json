@@ -1,0 +1,12 @@
+{
+    "profiles": [
+        {
+            "name": "tes",
+            "type": "Fabric",
+            "version": "1.21.11",
+            "port": 25565,
+            "ram": 4,
+            "path": "C:\\Users\\gopit\\OneDrive\\Desktop\\Project\\New folder\\MineManager\\instances\\tes"
+        }
+    ]
+}
